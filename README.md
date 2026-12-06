@@ -1,6 +1,6 @@
 # Chat-With-PDF AI: Full-Stack RAG Document Assistant
 
-[**Live Demo:**](https://chat-with-pdf-swart.vercel.app/) | [**Backend API:**](https://chat-with-pdf-1-eq85.onrender.com/) 
+[**Live Demo:**](https://chat-with-pdf-swart.vercel.app/) | [**Backend API:**](https://chat-with-pdf-2-832a.onrender.com/) 
 
 DocuChat AI is a production-ready Retrieval-Augmented Generation (RAG) platform. It allows users to upload complex PDF documents and instantly extract insights, summarize data, and answer questions using natural language. The system strictly grounds all AI responses in the uploaded document to eliminate hallucinations.
 
