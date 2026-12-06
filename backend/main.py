@@ -32,34 +32,49 @@ class QueryRequest(BaseModel):
     question: str
     document_id: str
 
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+
 
 @app.post("/upload")
 async def upload_pdf(file: UploadFile = File(...)):
-    if not file.filename.endswith(".pdf"):
+    if not file.filename.lower().endswith(".pdf"):
         raise HTTPException(status_code=400, detail="Only PDF files are supported.")
 
     temp_path = f"temp_{file.filename}"
 
     try:
+        size = 0
         with open(temp_path, "wb") as buffer:
-            shutil.copyfileobj(file.file, buffer)
+            while chunk := await file.read(1024 * 1024):
+                size += len(chunk)
+                if size > MAX_UPLOAD_BYTES:
+                    raise HTTPException(
+                        status_code=413,
+                        detail=f"File exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MB limit.",
+                    )
+                buffer.write(chunk)
 
-        loader = PyPDFLoader(temp_path)
-        documents = loader.load()
+        documents = PyPDFLoader(temp_path).load()
+
+        if not any((doc.page_content or "").strip() for doc in documents):
+            raise HTTPException(
+                status_code=422,
+                detail="No selectable text found. This PDF appears to be scanned or image-based.",
+            )
 
         for doc in documents:
             doc.metadata["source"] = file.filename
 
-        text_splitter = RecursiveCharacterTextSplitter(
-            chunk_size=1000, 
-            chunk_overlap=200
-        )
-        chunks = text_splitter.split_documents(documents)
+        chunks = RecursiveCharacterTextSplitter(
+            chunk_size=1000, chunk_overlap=200
+        ).split_documents(documents)
 
         db.add_documents(chunks)
 
         return {"filename": file.filename, "message": "Upload successful", "chunks": len(chunks)}
 
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Ingestion failed: {str(e)}")
 
