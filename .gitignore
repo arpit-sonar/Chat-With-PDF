@@ -1,18 +1,15 @@
-*.env
-.env
-.env.local
-
-__pycache__/
-*.py[cod]
 venv/
 .venv/
 env/
 
-backend/chroma_db/
-temp_*.pdf
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.flashrank_cache/
+/tmp/
 
-frontend/node_modules/
-frontend/dist/
+chroma_db/
+uploaded_docs/
 
-.vscode/
-.DS_Store
+.env
+*.env
