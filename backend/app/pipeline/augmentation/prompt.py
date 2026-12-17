@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Tuple
 from langchain_core.documents import Document
 
 SYSTEM_PROMPT_TEMPLATE = """You are a precise, truth-focused AI assistant analyzing an official document.
