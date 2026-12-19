@@ -4,6 +4,7 @@ from fastapi import APIRouter, UploadFile, File, HTTPException
 from app.api.schemas import AskRequest, AskResponse, UploadResponse
 from app.pipeline.orchestrator import rag_pipeline
 from app.core.config import settings
+from app.utils.logger import logger
 
 router = APIRouter()
 
@@ -29,11 +30,18 @@ async def upload_pdf(file: UploadFile = File(...)):
             message=f"Successfully indexed '{file.filename}'",
             chunks_indexed=chunk_count
         )
+    except ValueError as ve:
+        logger.warning(f"Upload Rejected: {str(ve)}")
+        raise HTTPException(status_code=400, detail=str(ve))
     except Exception as e:
+        logger.exception(f"Error during PDF ingestion of '{file.filename}': {str(e)}")
         raise HTTPException(status_code=500, detail=f"Indexing failed: {str(e)}")
     finally:
         if os.path.exists(temp_path):
-            os.remove(temp_path)
+            try:
+                os.remove(temp_path)
+            except Exception:
+                pass
 
 @router.post("/ask", response_model=AskResponse)
 async def ask_question(request: AskRequest):
@@ -45,4 +53,5 @@ async def ask_question(request: AskRequest):
             confidence_score=result["confidence_score"]
         )
     except Exception as e:
+        logger.exception(f"Error during query processing: {request.question}")
         raise HTTPException(status_code=500, detail=f"Generation failed: {str(e)}")

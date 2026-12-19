@@ -25,8 +25,15 @@ class RAGPipeline:
         logger.info(f"Extracted {len(raw_docs)} pages from PDF.")
         
         chunks = chunk_documents(raw_docs)
-        logger.info(f"Generated {len(chunks)} semantic chunks.")
+
+        if not chunks:
+            raise ValueError(
+                f"The document '{filename}' contains no extractable text. "
+                "It may be a scanned image or generated from graphical tools without embedded text."
+            )
         
+        logger.info(f"Generated {len(chunks)} semantic chunks.")
+            
         vector_store = get_vector_store()
         vector_store.add_documents(chunks)
         logger.info("Dense vector embeddings stored in ChromaDB.")
