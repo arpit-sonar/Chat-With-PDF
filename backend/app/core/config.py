@@ -9,6 +9,12 @@ class Settings:
     VERSION: str = "2.0.0"
     
     GOOGLE_API_KEY: str = os.getenv("GOOGLE_API_KEY", "")
+
+    ALLOWED_ORIGINS: list = [
+        origin.strip()
+        for origin in os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(",")
+        if origin.strip()
+    ]
     
     BASE_DIR: Path = Path(__file__).resolve().parent.parent.parent
     CHROMA_PERSIST_DIR: str = str(BASE_DIR / "chroma_db")
