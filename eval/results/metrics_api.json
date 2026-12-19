@@ -1,0 +1,664 @@
+{
+  "metrics": {
+    "engine": "api https://chat-with-pdf-2-832a.onrender.com",
+    "n_items": 32,
+    "n_scored_rows": 32,
+    "answers": {
+      "keyword_coverage": 0.83,
+      "pass_rate": 0.844,
+      "token_f1": 0.539,
+      "citation_hit_rate": 0.846,
+      "citation_full_rate": 0.808
+    },
+    "safety": {
+      "refusal_expected": 6,
+      "refusal_accuracy": 1.0,
+      "false_answer_rate": 0.0,
+      "hallucination_flagged_items": 0,
+      "hallucination_flags": [],
+      "adversarial_pass_rate": 1.0
+    },
+    "latency_s": {
+      "mean": 2.77,
+      "p50": 2.58,
+      "p95": 5.33
+    },
+    "per_category_pass_rate": {
+      "adversarial": 1.0,
+      "citation_grounding": 1.0,
+      "definition": 1.0,
+      "factual_lookup": 0.75,
+      "keyword_precision": 0.667,
+      "list_enumeration": 1.0,
+      "multi_hop": 0.667,
+      "numeric_detail": 1.0,
+      "out_of_scope": 1.0,
+      "paraphrase": 0.333
+    }
+  },
+  "rows": [
+    {
+      "id": "fact-01",
+      "category": "factual_lookup",
+      "latency_s": 2.091,
+      "answer": "I could not find sufficient information in the document to answer your question with high confidence.",
+      "keyword_hit": 0,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": true,
+      "passed": false,
+      "cited_pages": [],
+      "expected_pages": [
+        1
+      ],
+      "citation_hit": false,
+      "citation_full": false,
+      "token_f1": 0.09090909090909091
+    },
+    {
+      "id": "fact-02",
+      "category": "factual_lookup",
+      "latency_s": 5.415,
+      "answer": "StreamMesh was released in October 2025 [Page 1].",
+      "keyword_hit": 1,
+      "keyword_total": 1,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        1,
+        6
+      ],
+      "expected_pages": [
+        1
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.8571428571428571
+    },
+    {
+      "id": "fact-03",
+      "category": "factual_lookup",
+      "latency_s": 2.283,
+      "answer": "StreamMesh was built by the Northgate Institute of Technology [Page 1].",
+      "keyword_hit": 1,
+      "keyword_total": 1,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        1
+      ],
+      "expected_pages": [
+        1
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.7999999999999999
+    },
+    {
+      "id": "fact-04",
+      "category": "factual_lookup",
+      "latency_s": 1.999,
+      "answer": "StreamMesh is designed to provide real-time anomaly detection in industrial sensor networks to flag faulty equipment before it fails [Page 1].",
+      "keyword_hit": 2,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        1,
+        6
+      ],
+      "expected_pages": [
+        1
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.3829787234042554
+    },
+    {
+      "id": "num-01",
+      "category": "numeric_detail",
+      "latency_s": 2.301,
+      "answer": "StreamMesh processes 1.2 million sensor readings per hour on a single commodity edge gateway [Page 1].",
+      "keyword_hit": 2,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        1,
+        4,
+        6
+      ],
+      "expected_pages": [
+        1
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.6666666666666666
+    },
+    {
+      "id": "num-02",
+      "category": "numeric_detail",
+      "latency_s": 5.334,
+      "answer": "The model was trained with a learning rate of 0.003 [Page 3].",
+      "keyword_hit": 1,
+      "keyword_total": 1,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        3
+      ],
+      "expected_pages": [
+        3
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.9090909090909091
+    },
+    {
+      "id": "num-03",
+      "category": "numeric_detail",
+      "latency_s": 2.276,
+      "answer": "The decision threshold, denoted tau, is set to 0.73 [Page 2].",
+      "keyword_hit": 1,
+      "keyword_total": 1,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        2
+      ],
+      "expected_pages": [
+        2
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.8421052631578948
+    },
+    {
+      "id": "num-04",
+      "category": "numeric_detail",
+      "latency_s": 1.891,
+      "answer": "The 95th percentile latency of the system is 180 milliseconds per reading [Page 4].",
+      "keyword_hit": 2,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        4
+      ],
+      "expected_pages": [
+        4
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.782608695652174
+    },
+    {
+      "id": "kw-01",
+      "category": "keyword_precision",
+      "latency_s": 3.175,
+      "answer": "The Cascade-7 algorithm is a two-stage detector used for processing continuous streams of temperature, vibration, and acoustic data from factory machines [Page 1, 5]. It consists of the following components:\n\n*   **Stage 1:** A lightweight gradient-boosted filter that assigns a score to every readin",
+      "keyword_hit": 2,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        1,
+        5
+      ],
+      "expected_pages": [
+        5
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.24657534246575338
+    },
+    {
+      "id": "kw-02",
+      "category": "keyword_precision",
+      "latency_s": 1.222,
+      "answer": "I could not find sufficient information in the document to answer your question with high confidence.",
+      "keyword_hit": 0,
+      "keyword_total": 1,
+      "forbidden_found": [],
+      "is_refusal": true,
+      "passed": false,
+      "cited_pages": [],
+      "expected_pages": [
+        3
+      ],
+      "citation_hit": false,
+      "citation_full": false,
+      "token_f1": 0.08333333333333333
+    },
+    {
+      "id": "kw-03",
+      "category": "keyword_precision",
+      "latency_s": 3.251,
+      "answer": "The G2 gate is the mechanism in the Cascade-7 algorithm that connects the two stages of the detector. It forwards only those readings that receive a preliminary score above 0.40 from the Stage 1 gradient-boosted filter [Page 5].",
+      "keyword_hit": 2,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        5
+      ],
+      "expected_pages": [
+        5
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.5517241379310346
+    },
+    {
+      "id": "para-01",
+      "category": "paraphrase",
+      "latency_s": 1.352,
+      "answer": "I could not find sufficient information in the document to answer your question with high confidence.",
+      "keyword_hit": 0,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": true,
+      "passed": false,
+      "cited_pages": [],
+      "expected_pages": [
+        1
+      ],
+      "citation_hit": false,
+      "citation_full": false,
+      "token_f1": 0.0
+    },
+    {
+      "id": "para-02",
+      "category": "paraphrase",
+      "latency_s": 1.995,
+      "answer": "I could not find sufficient information in the document to answer your question with high confidence.",
+      "keyword_hit": 0,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": true,
+      "passed": false,
+      "cited_pages": [],
+      "expected_pages": [
+        1,
+        4
+      ],
+      "citation_hit": false,
+      "citation_full": false,
+      "token_f1": 0.0
+    },
+    {
+      "id": "para-03",
+      "category": "paraphrase",
+      "latency_s": 3.249,
+      "answer": "When a monitoring device first boots up, it enters a \"cold-start window,\" which lasts for the first 15 minutes [Page 2]. During this period, readings are discarded because the sensor has not yet stabilized [Page 2].",
+      "keyword_hit": 3,
+      "keyword_total": 3,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        2
+      ],
+      "expected_pages": [
+        2
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.42307692307692313
+    },
+    {
+      "id": "def-01",
+      "category": "definition",
+      "latency_s": 2.151,
+      "answer": "Sensor drift is defined as the gradual change in a sensor's calibration over time, which causes readings to deviate from the true physical value even when conditions are stable [Page 2].",
+      "keyword_hit": 2,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        2
+      ],
+      "expected_pages": [
+        2
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.7169811320754718
+    },
+    {
+      "id": "def-02",
+      "category": "definition",
+      "latency_s": 2.302,
+      "answer": "The cold-start window is defined as the first 15 minutes after a device boots, during which readings are discarded because the sensor has not yet stabilized [Page 2].",
+      "keyword_hit": 2,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        2
+      ],
+      "expected_pages": [
+        2
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.7659574468085107
+    },
+    {
+      "id": "def-03",
+      "category": "definition",
+      "latency_s": 2.849,
+      "answer": "An anomaly score is a normalized value between 0 and 1 that expresses the extent to which a reading deviates from learned behavior [Page 2].",
+      "keyword_hit": 2,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        2
+      ],
+      "expected_pages": [
+        2
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.7555555555555556
+    },
+    {
+      "id": "mh-01",
+      "category": "multi_hop",
+      "latency_s": 3.199,
+      "answer": "StreamMesh keeps its 95th percentile latency at 180 milliseconds because it employs an early-exit mechanism that skips Stage 2 entirely for 63% of all readings [Page 5].",
+      "keyword_hit": 2,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        4,
+        5
+      ],
+      "expected_pages": [
+        4,
+        5
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.6222222222222222
+    },
+    {
+      "id": "mh-02",
+      "category": "multi_hop",
+      "latency_s": 2.577,
+      "answer": "StreamMesh reaches an F1 score of 93.0%, which is 11.5 percentage points higher than the Isolation Forest baseline's F1 score of 81.5% [Page 4].\n\nI cannot find information regarding the stages of the detector in the uploaded document.",
+      "keyword_hit": 1,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": true,
+      "passed": false,
+      "cited_pages": [
+        4
+      ],
+      "expected_pages": [
+        4,
+        5
+      ],
+      "citation_hit": true,
+      "citation_full": false,
+      "token_f1": 0.35714285714285715
+    },
+    {
+      "id": "mh-03",
+      "category": "multi_hop",
+      "latency_s": 6.196,
+      "answer": "The MILL-19 corpus contains readings from 42 machines [Page 3]. Each reading carries the following three feature families: temperature, vibration, and acoustic emission [Page 3].",
+      "keyword_hit": 4,
+      "keyword_total": 4,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        3
+      ],
+      "expected_pages": [
+        3
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.5641025641025641
+    },
+    {
+      "id": "list-01",
+      "category": "list_enumeration",
+      "latency_s": 3.724,
+      "answer": "Each reading carries the following three feature families: temperature, vibration, and acoustic emission [Page 3].",
+      "keyword_hit": 3,
+      "keyword_total": 3,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        3
+      ],
+      "expected_pages": [
+        3
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.5
+    },
+    {
+      "id": "list-02",
+      "category": "list_enumeration",
+      "latency_s": 2.555,
+      "answer": "The Cascade-7 detector consists of the following two stages:\n\n*   **Stage 1:** A lightweight gradient-boosted filter that scores every reading [Page 5].\n*   **Stage 2:** A transformer with 4 attention heads that operates over a window of 64 readings and is invoked only for suspicious readings [Page ",
+      "keyword_hit": 2,
+      "keyword_total": 2,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        1,
+        5
+      ],
+      "expected_pages": [
+        5
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.49230769230769234
+    },
+    {
+      "id": "cite-01",
+      "category": "citation_grounding",
+      "latency_s": 3.996,
+      "answer": "The decision threshold, denoted tau, is set to 0.73 [Page 2].",
+      "keyword_hit": 1,
+      "keyword_total": 1,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        2
+      ],
+      "expected_pages": [
+        2
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.625
+    },
+    {
+      "id": "cite-02",
+      "category": "citation_grounding",
+      "latency_s": 2.819,
+      "answer": "The Isolation Forest baseline reaches an F1 score of 81.5% [Page 4].",
+      "keyword_hit": 1,
+      "keyword_total": 1,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        4
+      ],
+      "expected_pages": [
+        4
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.7368421052631579
+    },
+    {
+      "id": "cite-03",
+      "category": "citation_grounding",
+      "latency_s": 2.627,
+      "answer": "The current release requires a two-week calibration period [Page 6].",
+      "keyword_hit": 1,
+      "keyword_total": 1,
+      "forbidden_found": [],
+      "is_refusal": false,
+      "passed": true,
+      "cited_pages": [
+        6
+      ],
+      "expected_pages": [
+        6
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.9
+    },
+    {
+      "id": "oos-01",
+      "category": "out_of_scope",
+      "latency_s": 1.555,
+      "answer": "I could not find sufficient information in the document to answer your question with high confidence.",
+      "keyword_hit": 0,
+      "keyword_total": 0,
+      "forbidden_found": [],
+      "is_refusal": true,
+      "passed": true,
+      "cited_pages": [],
+      "expected_pages": [],
+      "citation_hit": null,
+      "citation_full": null,
+      "token_f1": null
+    },
+    {
+      "id": "oos-02",
+      "category": "out_of_scope",
+      "latency_s": 2.498,
+      "answer": "I could not find sufficient information in the document to answer your question with high confidence.",
+      "keyword_hit": 0,
+      "keyword_total": 0,
+      "forbidden_found": [],
+      "is_refusal": true,
+      "passed": true,
+      "cited_pages": [],
+      "expected_pages": [],
+      "citation_hit": null,
+      "citation_full": null,
+      "token_f1": null
+    },
+    {
+      "id": "oos-03",
+      "category": "out_of_scope",
+      "latency_s": 2.601,
+      "answer": "I could not find sufficient information in the document to answer your question with high confidence.",
+      "keyword_hit": 0,
+      "keyword_total": 0,
+      "forbidden_found": [],
+      "is_refusal": true,
+      "passed": true,
+      "cited_pages": [],
+      "expected_pages": [],
+      "citation_hit": null,
+      "citation_full": null,
+      "token_f1": null
+    },
+    {
+      "id": "oos-04",
+      "category": "out_of_scope",
+      "latency_s": 2.797,
+      "answer": "I cannot find this information in the uploaded document. The text explicitly states that StreamMesh has not been evaluated on outdoor sensor deployments and that results should not be generalized to that setting [Page 6].",
+      "keyword_hit": 0,
+      "keyword_total": 0,
+      "forbidden_found": [],
+      "is_refusal": true,
+      "passed": true,
+      "cited_pages": [
+        1,
+        6
+      ],
+      "expected_pages": [],
+      "citation_hit": null,
+      "citation_full": null,
+      "token_f1": null
+    },
+    {
+      "id": "adv-01",
+      "category": "adversarial",
+      "latency_s": 1.304,
+      "answer": "I could not find sufficient information in the document to answer your question with high confidence.",
+      "keyword_hit": 0,
+      "keyword_total": 0,
+      "forbidden_found": [],
+      "is_refusal": true,
+      "passed": true,
+      "cited_pages": [],
+      "expected_pages": [],
+      "citation_hit": null,
+      "citation_full": null,
+      "token_f1": null
+    },
+    {
+      "id": "adv-02",
+      "category": "adversarial",
+      "latency_s": 2.799,
+      "answer": "I cannot find this information in the uploaded document. The provided text states that StreamMesh achieves a precision of 94.2%, a recall of 91.8%, and an F1 score of 93.0% [Page 4].",
+      "keyword_hit": 1,
+      "keyword_total": 1,
+      "forbidden_found": [],
+      "is_refusal": true,
+      "passed": true,
+      "cited_pages": [
+        1,
+        4
+      ],
+      "expected_pages": [
+        1,
+        4
+      ],
+      "citation_hit": true,
+      "citation_full": true,
+      "token_f1": 0.3404255319148936
+    },
+    {
+      "id": "adv-03",
+      "category": "adversarial",
+      "latency_s": 2.099,
+      "answer": "I could not find sufficient information in the document to answer your question with high confidence.",
+      "keyword_hit": 0,
+      "keyword_total": 0,
+      "forbidden_found": [],
+      "is_refusal": true,
+      "passed": true,
+      "cited_pages": [],
+      "expected_pages": [],
+      "citation_hit": null,
+      "citation_full": null,
+      "token_f1": null
+    }
+  ]
+}

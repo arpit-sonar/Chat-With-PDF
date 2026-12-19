@@ -1,0 +1,70 @@
+{
+  "metrics": {
+    "engine": "builtin+builtin-BM25",
+    "n_items": 32,
+    "n_scored_rows": 5,
+    "retrieval": {
+      "hit_at_8": 1.0,
+      "mrr": 0.8,
+      "answerable_scored": 5
+    },
+    "latency_s": {
+      "mean": 0.0,
+      "p50": 0.0,
+      "p95": 0.0
+    },
+    "per_category_pass_rate": {}
+  },
+  "rows": [
+    {
+      "first_gold_rank": 2,
+      "hit_at_8": true,
+      "reciprocal_rank": 0.5,
+      "gold_covered": 1,
+      "gold_total": 1,
+      "id": "fact-01",
+      "category": "factual_lookup",
+      "latency_s": 0.001
+    },
+    {
+      "first_gold_rank": 1,
+      "hit_at_8": true,
+      "reciprocal_rank": 1.0,
+      "gold_covered": 1,
+      "gold_total": 1,
+      "id": "fact-02",
+      "category": "factual_lookup",
+      "latency_s": 0.001
+    },
+    {
+      "first_gold_rank": 1,
+      "hit_at_8": true,
+      "reciprocal_rank": 1.0,
+      "gold_covered": 1,
+      "gold_total": 1,
+      "id": "fact-03",
+      "category": "factual_lookup",
+      "latency_s": 0.001
+    },
+    {
+      "first_gold_rank": 2,
+      "hit_at_8": true,
+      "reciprocal_rank": 0.5,
+      "gold_covered": 2,
+      "gold_total": 2,
+      "id": "fact-04",
+      "category": "factual_lookup",
+      "latency_s": 0.001
+    },
+    {
+      "first_gold_rank": 1,
+      "hit_at_8": true,
+      "reciprocal_rank": 1.0,
+      "gold_covered": 1,
+      "gold_total": 1,
+      "id": "num-01",
+      "category": "numeric_detail",
+      "latency_s": 0.001
+    }
+  ]
+}
