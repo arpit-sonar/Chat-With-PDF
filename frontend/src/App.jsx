@@ -32,13 +32,6 @@ export default function App() {
       .health()
       .then(() => setBackendOnline(true))
       .catch(() => setBackendOnline(false));
-
-    api
-      .listDocuments()
-      .then((docs) => {
-        if (docs.length > 0) setActiveDoc(docs[docs.length - 1]);
-      })
-      .catch(() => {});
   }, []);
 
   async function handleUpload(file) {
@@ -46,7 +39,7 @@ export default function App() {
     try {
       const data = await api.uploadDocument(file);
       setBackendOnline(true);
-      setActiveDoc({ doc_id: data.doc_id, filename: file.name, chunks: data.chunks_indexed });
+      setActiveDoc({ filename: file.name, chunks: data.chunks_indexed });
       setMessages([]);
       notify(`"${file.name}" is ready for questions.`, "success");
     } catch (err) {
@@ -64,7 +57,7 @@ export default function App() {
     setAsking(true);
 
     try {
-      const data = await api.ask(question, activeDoc.doc_id);
+      const data = await api.ask(question);
       setMessages((prev) => [...prev, { id: nextId(), role: "assistant", ...data }]);
     } catch (err) {
       if (err.status === 0) setBackendOnline(false);

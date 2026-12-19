@@ -37,19 +37,17 @@ async function request(path, options = {}) {
 export const api = {
   health: () => request("/health"),
 
-  listDocuments: () => request("/documents"),
-
   uploadDocument(file) {
     const formData = new FormData();
     formData.append("file", file);
     return request("/upload", { method: "POST", body: formData });
   },
 
-  ask(question, documentId) {
+  ask(question) {
     return request("/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question, document_id: documentId }),
+      body: JSON.stringify({ question }),
     });
   },
 };
