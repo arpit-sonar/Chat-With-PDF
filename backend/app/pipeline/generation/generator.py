@@ -1,55 +1,55 @@
 from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_core.output_parsers import StrOutputParser
 from app.core.config import settings
+from app.pipeline.augmentation.prompt import rag_prompt_template
 from app.utils.logger import logger
 
-def extract_text(content) -> str:
-    """Extracts text from various content types, ensuring a string output."""
-    if isinstance(content, str):
-        return content.strip()
-    elif isinstance(content, list):
-        part = []
-        for item in content:
-            if isinstance(item, str):
-                part.append(item)
-            elif isinstance(item, dict) and "text" in item:
-                part.append(item["text"])
-            else:
-                part.append(str(item))
-                logger.warning(f"Unexpected item type in list: {type(item)}. Skipping.")
-        return " ".join(part).strip()
-    return str(content).strip()
-    
-def get_llm(model_name : str) -> ChatGoogleGenerativeAI:
-    return ChatGoogleGenerativeAI(
-        model=model_name,
-        temperature=0.0,
-        google_api_key=settings.GOOGLE_API_KEY,
-        max_retries = 1,
-        timeout = 20,
-    )
 
-def generate_grounded_answer(prompt: str) -> str:
-    """Calls Gemini LLM with zero temperature for factual grounding."""
-    candidate_models = [
-        settings.LLM_MODEL,
-        "gemini-3.5-flash-lite",
-        "gemini-3.7-flash",
-        "gemini-3.8-flash",
+def build_resilient_llm() -> ChatGoogleGenerativeAI:
+    """
+    Constructs a primary Gemini model backed by a declarative fallback chain
+    for high availability during API load spikes.
+    """
+    primary = ChatGoogleGenerativeAI(
+        model=settings.LLM_MODEL,
+        google_api_key=settings.GOOGLE_API_KEY,
+        request_timeout=30,
+    )
+    
+    fallback_models = ["gemini-3.5-flash-lite", "gemini-3.7-flash", "gemini-3.8-flash"]
+    fallbacks = [
+        ChatGoogleGenerativeAI(
+            model=m,
+            google_api_key=settings.GOOGLE_API_KEY,
+            request_timeout=30,
+        )
+        for m in fallback_models
     ]
-    last_error = None
-    for model_name in candidate_models:
-        try:
-            logger.info(f"Generating answer using: '{model_name}'")
-            llm = get_llm(model_name)
-            response = llm.invoke(prompt)
-            if response and response.content is not None:
-                clean_text = extract_text(response.content)
-                if clean_text:
-                    logger.info(f"Model '{model_name}' produced a valid response.")
-                    return clean_text
-        except Exception as e:
-            last_error = e
-            logger.warning(f"Model '{model_name}' failed: {str(e)[:100]}. Trying next fallback...")
-            
-    logger.error(f"All candidate models failed. Last error: {str(last_error)[:100]}")
-    return "Error: Unable to generate a grounded answer at this time. Please try again later."  
+    
+    return primary.with_fallbacks(fallbacks)
+
+
+# Build the LCEL Chain using the pipe (|) operator:
+# ChatPromptTemplate -> Resilient ChatModel -> StrOutputParser
+llm_with_fallbacks = build_resilient_llm()
+output_parser = StrOutputParser()
+
+# The complete generation chain
+generation_chain = rag_prompt_template | llm_with_fallbacks | output_parser
+
+
+def generate_grounded_answer(context: str, question: str) -> str:
+    """
+    Executes the LCEL chain. 
+    StrOutputParser automatically unpacks text from strings, lists, or message chunks.
+    """
+    try:
+        logger.info("Executing LCEL generation chain (Prompt -> LLM -> StrOutputParser)...")
+        answer = generation_chain.invoke({
+            "context": context,
+            "question": question
+        })
+        return answer.strip()
+    except Exception as e:
+        logger.error(f"LCEL Chain invocation failed: {e}")
+        return "Error: Unable to generate a response at this time. Please try again."
