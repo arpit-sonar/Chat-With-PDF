@@ -1,13 +1,12 @@
 import logging
 import sys
 
-def get_logger(name: str = "CRAG_Pipeline") -> logging.Logger:
+def get_logger(name: str = "CRAG") -> logging.Logger:
     logger = logging.getLogger(name)
     
     if not logger.handlers:
         logger.setLevel(logging.INFO)
         
-        # Console Handler with clear formatting
         console_handler = logging.StreamHandler(sys.stdout)
         console_handler.setLevel(logging.INFO)
         

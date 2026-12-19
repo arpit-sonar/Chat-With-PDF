@@ -22,7 +22,7 @@ class Settings:
     RELEVANCE_THRESHOLD: float = 0.25
     
     EMBEDDING_MODEL: str = "models/gemini-embedding-2"
-    LLM_MODEL: str = "gemini-3.8-flash"
+    LLM_MODEL: str = "gemini-3.1-flash-lite"
     RERANKER_MODEL: str = "ms-marco-TinyBERT-L-2-v2"
 
 settings = Settings()
