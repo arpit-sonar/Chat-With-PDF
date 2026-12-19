@@ -27,7 +27,7 @@ v1 was a traditional RAG pipeline — `RecursiveCharacterTextSplitter`, dense-on
 
 ## Architecture
 
-![Architecture](assets/architecture.svg)
+![Architecture](architecture.svg)
 
 Upload path: PDF → `PyPDFLoader` → `RecursiveCharacterTextSplitter` (600 chars, 80 overlap) → `gemini-embedding-2` → Chroma + BM25.
 

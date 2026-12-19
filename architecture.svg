@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 820" width="1320" height="820" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Chat-With-PDF v2 architecture</title>
+  <defs>
+    <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .b  { font-size: 12.5px; fill: #334155; }
+    .m  { font-size: 11px; fill: #64748b; }
+    .lbl{ font-size: 10.5px; fill: #64748b; }
+    .num{ fill: #2563eb; font-weight: 700; }
+  </style>
+
+  <rect x="0" y="0" width="1320" height="820" fill="#ffffff"/>
+
+  <!-- ===== Diagram title ===== -->
+  <text x="40" y="58" font-size="19" font-weight="700" fill="#0f172a">Chat-With-PDF v2 &#183; architecture</text>
+  <text x="40" y="82" font-size="12.5" fill="#64748b">upload builds the index &#183; each question goes retrieve &#8594; re-rank &#8594; gate &#8594; generate</text>
+
+  <!-- ===== UI box ===== -->
+  <rect x="40" y="300" width="180" height="270" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.75"/>
+  <text class="t" x="130" y="345" text-anchor="middle">React + Vite</text>
+  <text class="b" x="130" y="380" text-anchor="middle">drag-and-drop upload</text>
+  <text class="b" x="130" y="402" text-anchor="middle">chat window</text>
+  <text class="b" x="130" y="424" text-anchor="middle">citation chips</text>
+  <text class="b" x="130" y="446" text-anchor="middle">confidence meter</text>
+  <text class="m" x="130" y="520" text-anchor="middle">frontend on Vercel</text>
+
+  <!-- ===== FastAPI box ===== -->
+  <rect x="300" y="300" width="170" height="270" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="1.75"/>
+  <text class="t" x="385" y="345" text-anchor="middle">FastAPI</text>
+  <text class="b" x="385" y="380" text-anchor="middle">/upload</text>
+  <text class="b" x="385" y="402" text-anchor="middle">/ask</text>
+  <text class="b" x="385" y="424" text-anchor="middle">/health</text>
+  <text class="m" x="385" y="500" text-anchor="middle">Pydantic v2 schemas</text>
+  <text class="m" x="385" y="522" text-anchor="middle">backend on Render</text>
+
+  <!-- UI -> FastAPI -->
+  <line x1="222" y1="435" x2="294" y2="435" stroke="#475569" stroke-width="1.75" marker-end="url(#ah)"/>
+  <text class="lbl" x="258" y="424" text-anchor="middle">HTTPS / JSON</text>
+
+  <!-- ===== Stage 1: Indexing ===== -->
+  <rect x="510" y="130" width="430" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.75"/>
+  <text class="t" x="530" y="160"><tspan class="num">1 · </tspan>Indexing</text>
+  <text class="b" x="530" y="182">PyPDFLoader &#8594; RecursiveCharacterTextSplitter (600 / 80)</text>
+  <text class="b" x="530" y="202">&#8594; gemini-embedding-2 &#8594; Chroma + BM25 indexes</text>
+
+  <!-- ===== Stage 2: Retrieval ===== -->
+  <rect x="510" y="270" width="430" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.75"/>
+  <text class="t" x="530" y="300"><tspan class="num">2 · </tspan>Hybrid retrieval</text>
+  <text class="b" x="530" y="322">dense vector search k=8 + BM25 keyword search k=8</text>
+  <text class="b" x="530" y="342">merged and deduplicated per document</text>
+
+  <!-- ===== Stage 3: Re-rank + gate ===== -->
+  <rect x="510" y="410" width="430" height="100" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.75"/>
+  <text class="t" x="530" y="440"><tspan class="num">3 · </tspan>Re-rank + relevance gate</text>
+  <text class="b" x="530" y="462">FlashRank cross-encoder (ms-marco-TinyBERT-L-2-v2)</text>
+  <text class="b" x="530" y="482">keep top-3 with score &#8805; 0.25, otherwise refuse</text>
+
+  <!-- ===== Stage 4: Generation ===== -->
+  <rect x="510" y="595" width="430" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.75"/>
+  <text class="t" x="530" y="625"><tspan class="num">4 · </tspan>Generation (LCEL)</text>
+  <text class="b" x="530" y="647">ChatPromptTemplate | Gemini + fallbacks | StrOutputParser</text>
+  <text class="b" x="530" y="667">grounded answer + [Page N] citations + confidence score</text>
+
+  <!-- FastAPI -> Stage 1 (ingest) -->
+  <path d="M385,300 V175 H504" fill="none" stroke="#475569" stroke-width="1.75" marker-end="url(#ah)"/>
+  <text class="lbl" x="440" y="167" text-anchor="middle">ingest</text>
+
+  <!-- FastAPI -> Stage 2 (question) -->
+  <line x1="472" y1="320" x2="504" y2="315" stroke="#475569" stroke-width="1.75" marker-end="url(#ah)"/>
+  <text class="lbl" x="490" y="307" text-anchor="middle">ask</text>
+
+  <!-- Stage 2 -> Stage 3 -->
+  <line x1="725" y1="362" x2="725" y2="404" stroke="#475569" stroke-width="1.75" marker-end="url(#ah)"/>
+
+  <!-- Stage 3 -> Stage 4 -->
+  <line x1="725" y1="512" x2="725" y2="589" stroke="#475569" stroke-width="1.75" marker-end="url(#ah)"/>
+
+  <!-- ===== Indexes group ===== -->
+  <rect x="990" y="80" width="280" height="250" rx="12" fill="#f0fdf4" stroke="#10b981" stroke-width="1.75" stroke-dasharray="none"/>
+  <text class="m" x="1130" y="108" text-anchor="middle" letter-spacing="1">BUILT AT INGEST</text>
+  <rect x="1015" y="130" width="230" height="85" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text class="t" x="1130" y="165" text-anchor="middle">ChromaDB</text>
+  <text class="b" x="1130" y="188" text-anchor="middle">vectors &#183; chroma_db/</text>
+  <rect x="1015" y="235" width="230" height="75" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text class="t" x="1130" y="265" text-anchor="middle">BM25 index</text>
+  <text class="b" x="1130" y="288" text-anchor="middle">keywords &#183; in memory</text>
+
+  <!-- Stage 1 -> indexes (write) -->
+  <line x1="942" y1="175" x2="984" y2="175" stroke="#475569" stroke-width="1.75" marker-end="url(#ah)"/>
+  <text class="lbl" x="963" y="166" text-anchor="middle">write</text>
+
+  <!-- indexes -> Stage 2 (read) -->
+  <line x1="984" y1="315" x2="946" y2="315" stroke="#475569" stroke-width="1.75" marker-end="url(#ah)"/>
+  <text class="lbl" x="963" y="306" text-anchor="middle">read</text>
+
+  <!-- ===== Refusal box ===== -->
+  <rect x="1015" y="365" width="230" height="85" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text class="t" x="1130" y="395" text-anchor="middle" fill="#b91c1c" font-size="13.5">Weak evidence?</text>
+  <text class="b" x="1130" y="418" text-anchor="middle">score below 0.25 &#8594;</text>
+  <text class="b" x="1130" y="436" text-anchor="middle" font-weight="700">grounded refusal (no LLM)</text>
+
+  <!-- Stage 3 -> refusal -->
+  <line x1="942" y1="460" x2="1012" y2="415" stroke="#475569" stroke-width="1.75" marker-end="url(#ah)"/>
+
+  <!-- ===== Gemini box ===== -->
+  <rect x="990" y="470" width="280" height="130" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.75"/>
+  <text class="t" x="1130" y="505" text-anchor="middle">Google Gemini API</text>
+  <text class="b" x="1130" y="535" text-anchor="middle">gemini-embedding-2 &#183; vectors</text>
+  <text class="b" x="1130" y="560" text-anchor="middle">gemini-3.1-flash-lite</text>
+  <text class="b" x="1130" y="580" text-anchor="middle">+ 3 fallback models</text>
+
+  <!-- Stage 4 -> Gemini (generate) -->
+  <path d="M942,640 H965 V555 H984" fill="none" stroke="#475569" stroke-width="1.75" marker-end="url(#ah)"/>
+  <text class="lbl" x="965" y="658" text-anchor="middle">generate</text>
+
+  <!-- Stage 1 -> Gemini (embed, dashed) -->
+  <path d="M725,128 V50 H1300 V535 H1276" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+  <text class="lbl" x="770" y="42" font-style="italic">embed calls</text>
+
+  <!-- Stage 4 -> FastAPI (answer) -->
+  <path d="M508,640 H385 V576" fill="none" stroke="#475569" stroke-width="1.75" marker-end="url(#ah)"/>
+  <text class="lbl" x="447" y="631" text-anchor="middle">answer</text>
+
+  <!-- ===== Legend ===== -->
+  <text class="m" x="40" y="750">Solid arrows &#8594; document data &#183; dashed &#8594; model API calls</text>
+  <text class="m" x="40" y="772">chunk 600 / 80 &#183; retrieval k=8 per retriever &#183; re-rank keeps top-3 with score &#8805; 0.25</text>
+</svg>
