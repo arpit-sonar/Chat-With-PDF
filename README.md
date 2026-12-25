@@ -9,12 +9,12 @@
 ![license](https://img.shields.io/badge/license-MIT-yellow?style=flat-square)
 
 <p align="center">
-  <a href="Chat-With-PDF-Demo-FINAL.mp4">
+  <a href="Chat-With-PDF-demo-vid.mp4">
     <img src="chat-with-pdf-demo.gif" alt="Chat-With-PDF demo: PDF indexed, grounded answer with page citations and confidence score, Cascade-7 answer at 100% confidence, and the app refusing to answer a question not in the PDF" width="900">
   </a>
 </p>
 <p align="center">
-  <strong>▶ <a href="Chat-With-PDF-Demo-FINAL.mp4">Watch the full 2:23 demo</a> · <a href="https://chat-with-pdf-swart.vercel.app/">Live app</a></strong>
+  <strong>▶ <a href="Chat-With-PDF-demo-vid.mp4">Watch the full 2:23 demo</a> · <a href="https://chat-with-pdf-swart.vercel.app/">Live app</a></strong>
 </p>
 
 **[Live app](https://chat-with-pdf-swart.vercel.app/)** · **[API docs](https://chat-with-pdf-2-832a.onrender.com/docs)**
